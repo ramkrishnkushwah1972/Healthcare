@@ -1,0 +1,24 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <title>All Logs</title>
+</head>
+<body>
+<h2>All Logged Symptoms</h2>
+<table border="1">
+    <tr>
+        <th>ID</th>
+        <th>User ID</th>
+        <th>Symptom</th>
+        <th>Timestamp</th>
+    </tr>
+    <tr th:each="log : ${logs}">
+        <td th:text="${log.id}"></td>
+        <td th:text="${log.userId}"></td>
+        <td th:text="${log.symptom}"></td>
+        <td th:text="${log.timestamp}"></td>
+    </tr>
+</table>
+<a href="/">Back to Home</a>
+</body>
+</html>

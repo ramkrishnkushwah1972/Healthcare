@@ -1,0 +1,13 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <title>Suggestions</title>
+</head>
+<body>
+<h2>Suggestions for: <span th:text="${symptom}"></span></h2>
+<ul>
+    <li th:each="s : ${suggestions}" th:text="${s}"></li>
+</ul>
+<a href="/log">Back</a>
+</body>
+</html>
