@@ -1,6 +1,7 @@
 package com.healthcare.symptomtracker.controller;
 
 import com.healthcare.symptomtracker.model.SymptomLog;
+
 import com.healthcare.symptomtracker.service.SymptomService;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Controller;

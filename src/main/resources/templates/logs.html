@@ -1,24 +1,109 @@
 <!DOCTYPE html>
-<html xmlns:th="http://www.thymeleaf.org">
+<html xmlns:th="http://www.thymeleaf.org" lang="en">
 <head>
+    <meta charset="UTF-8">
     <title>All Logs</title>
+    <style>
+        body {
+            font-family: "Segoe UI", Arial, sans-serif;
+            background: linear-gradient(to right, #fdfbfb, #ebedee);
+            margin: 0;
+            padding: 40px;
+            display: flex;
+            justify-content: center;
+            align-items: flex-start;
+            min-height: 100vh;
+        }
+
+        .container {
+            background: #fff;
+            padding: 30px 40px;
+            border-radius: 15px;
+            box-shadow: 0 8px 25px rgba(0,0,0,0.15);
+            width: 90%;
+            max-width: 900px;
+            animation: fadeIn 0.8s ease-in-out;
+        }
+
+        h2 {
+            text-align: center;
+            color: #333;
+            margin-bottom: 25px;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            border-radius: 10px;
+            overflow: hidden;
+        }
+
+        th, td {
+            padding: 14px 18px;
+            text-align: left;
+        }
+
+        th {
+            background: #66a6ff;
+            color: white;
+            font-weight: 600;
+            text-transform: uppercase;
+        }
+
+        tr:nth-child(even) {
+            background: #f4f7fb;
+        }
+
+        tr:hover {
+            background: #e3ecfc;
+            transition: 0.3s;
+        }
+
+        td {
+            color: #444;
+        }
+
+        a {
+            display: inline-block;
+            margin-top: 20px;
+            padding: 10px 18px;
+            border-radius: 8px;
+            background: #66a6ff;
+            color: white;
+            text-decoration: none;
+            font-weight: 500;
+            transition: 0.3s;
+        }
+
+        a:hover {
+            background: #4a8fe3;
+            transform: scale(1.05);
+        }
+
+        @keyframes fadeIn {
+            from {opacity: 0; transform: translateY(-20px);}
+            to {opacity: 1; transform: translateY(0);}
+        }
+    </style>
 </head>
 <body>
-<h2>All Logged Symptoms</h2>
-<table border="1">
-    <tr>
-        <th>ID</th>
-        <th>User ID</th>
-        <th>Symptom</th>
-        <th>Timestamp</th>
-    </tr>
-    <tr th:each="log : ${logs}">
-        <td th:text="${log.id}"></td>
-        <td th:text="${log.userId}"></td>
-        <td th:text="${log.symptom}"></td>
-        <td th:text="${log.timestamp}"></td>
-    </tr>
-</table>
-<a href="/">Back to Home</a>
+<div class="container">
+    <h2>All Logged Symptoms</h2>
+    <table>
+        <tr>
+            <th>ID</th>
+            <th>User ID</th>
+            <th>Symptom</th>
+            <th>Timestamp</th>
+        </tr>
+        <tr th:each="log : ${logs}">
+            <td th:text="${log.id}"></td>
+            <td th:text="${log.userId}"></td>
+            <td th:text="${log.symptom}"></td>
+            <td th:text="${log.timestamp}"></td>
+        </tr>
+    </table>
+    <a href="/">⬅ Back to Home</a>
+</div>
 </body>
 </html>

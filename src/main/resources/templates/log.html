@@ -1,25 +1,132 @@
 <!DOCTYPE html>
-<html xmlns:th="http://www.thymeleaf.org">
+<html xmlns:th="http://www.thymeleaf.org" lang="en">
 <head>
+    <meta charset="UTF-8">
     <title>Log Symptom</title>
+    <style>
+        body {
+            font-family: "Segoe UI", Arial, sans-serif;
+            background: linear-gradient(to right, #89f7fe, #66a6ff);
+            margin: 0;
+            padding: 0;
+            display: flex;
+            justify-content: center;
+            align-items: flex-start;
+            min-height: 100vh;
+        }
+
+        .container {
+            background: #fff;
+            margin-top: 40px;
+            padding: 30px 40px;
+            border-radius: 15px;
+            box-shadow: 0 8px 25px rgba(0,0,0,0.15);
+            width: 420px;
+            animation: fadeIn 0.8s ease-in-out;
+        }
+
+        h2, h3 {
+            text-align: center;
+            color: #333;
+            margin-bottom: 20px;
+        }
+
+        form {
+            margin-bottom: 25px;
+        }
+
+        label {
+            display: block;
+            margin-bottom: 6px;
+            font-weight: 600;
+            color: #555;
+        }
+
+        input[type="text"],
+        input[type="date"],
+        textarea {
+            width: 100%;
+            padding: 12px;
+            margin-bottom: 18px;
+            border: 1px solid #ccc;
+            border-radius: 8px;
+            font-size: 15px;
+            outline: none;
+            transition: 0.3s;
+        }
+
+        input:focus, textarea:focus {
+            border-color: #66a6ff;
+            box-shadow: 0 0 8px rgba(102, 166, 255, 0.4);
+        }
+
+        button {
+            width: 100%;
+            padding: 12px;
+            border: none;
+            border-radius: 8px;
+            background: #66a6ff;
+            color: white;
+            font-size: 16px;
+            font-weight: bold;
+            cursor: pointer;
+            transition: 0.3s;
+        }
+
+        button:hover {
+            background: #4a8fe3;
+            transform: scale(1.05);
+        }
+
+        a {
+            display: block;
+            text-align: center;
+            margin-top: 15px;
+            color: #333;
+            text-decoration: none;
+            font-weight: 500;
+            transition: 0.3s;
+        }
+
+        a:hover {
+            color: #66a6ff;
+        }
+
+        p {
+            text-align: center;
+            font-weight: 500;
+            color: green;
+        }
+
+        @keyframes fadeIn {
+            from {opacity: 0; transform: translateY(-20px);}
+            to {opacity: 1; transform: translateY(0);}
+        }
+    </style>
 </head>
 <body>
-<h2>Log a Symptom</h2>
-<form th:action="@{/log}" th:object="${symptomLog}" method="post">
-    <label>User ID: </label>
-    <input type="text" th:field="*{userId}" required /><br/>
-    <label>Symptom: </label>
-    <input type="text" th:field="*{symptom}" required /><br/>
-    <button type="submit">Submit</button>
-</form>
-<p th:text="${message}"></p>
+<div class="container">
+    <h2>Log a Symptom</h2>
+    <form th:action="@{/log}" th:object="${symptomLog}" method="post">
+        <label>User ID:</label>
+        <input type="text" th:field="*{userId}" required />
 
-<h3>Get Suggestions</h3>
-<form th:action="@{/suggestions}" method="get">
-    <label>Symptom: </label>
-    <input type="text" name="symptom" required/>
-    <button type="submit">Get Suggestions</button>
-</form>
-<a href="/">Back to Home</a>
+        <label>Symptom:</label>
+        <input type="text" th:field="*{symptom}" required />
+
+        <button type="submit">Submit</button>
+    </form>
+
+    <p th:text="${message}"></p>
+
+    <h3>Get Suggestions</h3>
+    <form th:action="@{/suggestions}" method="get">
+        <label>Symptom:</label>
+        <input type="text" name="symptom" required />
+        <button type="submit">Get Suggestions</button>
+    </form>
+
+    <a href="/">⬅ Back to Home</a>
+</div>
 </body>
 </html>

@@ -1,6 +1,7 @@
-package com.healthcare.healthcare_symptom_tracker;
+package com.healthcare.symptomtracker;
 
 import org.springframework.boot.SpringApplication;
+
 import org.springframework.boot.autoconfigure.SpringBootApplication;
 
 @SpringBootApplication

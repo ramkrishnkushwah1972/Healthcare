@@ -1,13 +1,88 @@
 <!DOCTYPE html>
-<html xmlns:th="http://www.thymeleaf.org">
+<html xmlns:th="http://www.thymeleaf.org" lang="en">
 <head>
+    <meta charset="UTF-8">
     <title>Suggestions</title>
+    <style>
+        body {
+            font-family: "Segoe UI", Arial, sans-serif;
+            background: linear-gradient(to right, #d4fc79, #96e6a1);
+            margin: 0;
+            padding: 0;
+            display: flex;
+            justify-content: center;
+            align-items: flex-start;
+            min-height: 100vh;
+        }
+
+        .container {
+            background: #fff;
+            margin-top: 50px;
+            padding: 30px 40px;
+            border-radius: 15px;
+            box-shadow: 0 8px 25px rgba(0,0,0,0.15);
+            width: 500px;
+            animation: fadeIn 0.8s ease-in-out;
+        }
+
+        h2 {
+            text-align: center;
+            color: #333;
+            margin-bottom: 20px;
+        }
+
+        ul {
+            list-style: none;
+            padding: 0;
+        }
+
+        ul li {
+            background: #f4f9f6;
+            margin: 10px 0;
+            padding: 12px 15px;
+            border-radius: 8px;
+            font-size: 15px;
+            color: #444;
+            box-shadow: 0 2px 6px rgba(0,0,0,0.08);
+            transition: 0.3s;
+        }
+
+        ul li:hover {
+            background: #e3f4eb;
+            transform: translateX(5px);
+        }
+
+        a {
+            display: block;
+            margin-top: 20px;
+            text-align: center;
+            padding: 10px 18px;
+            border-radius: 8px;
+            background: #4caf50;
+            color: white;
+            text-decoration: none;
+            font-weight: 500;
+            transition: 0.3s;
+        }
+
+        a:hover {
+            background: #3d9140;
+            transform: scale(1.05);
+        }
+
+        @keyframes fadeIn {
+            from {opacity: 0; transform: translateY(-20px);}
+            to {opacity: 1; transform: translateY(0);}
+        }
+    </style>
 </head>
 <body>
-<h2>Suggestions for: <span th:text="${symptom}"></span></h2>
-<ul>
-    <li th:each="s : ${suggestions}" th:text="${s}"></li>
-</ul>
-<a href="/log">Back</a>
+<div class="container">
+    <h2>Suggestions for: <span th:text="${symptom}"></span></h2>
+    <ul>
+        <li th:each="s : ${suggestions}" th:text="${s}"></li>
+    </ul>
+    <a href="/log">⬅ Back</a>
+</div>
 </body>
 </html>
